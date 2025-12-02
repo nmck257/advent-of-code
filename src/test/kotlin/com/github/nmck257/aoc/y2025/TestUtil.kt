@@ -1,0 +1,12 @@
+package com.github.nmck257.aoc.y2025
+
+import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.DynamicTest
+
+inline fun <T, R> aocTest(crossinline transform: (T) -> R): (Pair<R, T>) -> DynamicTest = { (r: R, t: T) ->
+    DynamicTest.dynamicTest("Expect '$r' from ${t.toString().take(50)}") {
+        Assertions.assertEquals(r, transform(t))
+    }
+}
+
+fun <T> T.println() = println(this)

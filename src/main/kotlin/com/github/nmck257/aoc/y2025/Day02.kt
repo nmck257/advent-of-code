@@ -1,8 +1,6 @@
 package com.github.nmck257.aoc.y2025
 
-val part1 = ::sumInvalidIds
-val part2 = ::sumInvalidIdsPart2
-fun parse(string: String) = string.split(',').map { it.split('-')
+fun parseIdRanges(string: String) = string.split(',').map { it.split('-')
     .let { rangeEnds -> rangeEnds.first().toLong().rangeTo(rangeEnds.last().toLong()) } }
 
 fun sumInvalidIds(ranges: List<LongRange>) = ranges.sumOf { range ->

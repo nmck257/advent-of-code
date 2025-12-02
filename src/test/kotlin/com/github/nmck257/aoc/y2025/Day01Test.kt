@@ -8,8 +8,7 @@ import kotlin.test.Test
 class Day01Test {
     @Test
     fun solutionPart1() =
-        object{}.javaClass.getResourceAsStream("/Day01.txt")!!
-            .bufferedReader()
+        resourceReader("/Day01.txt")
             .lines()
             .toList()
             .let(::getInputRotations)
@@ -18,8 +17,7 @@ class Day01Test {
 
     @Test
     fun solutionPart2() =
-        object{}.javaClass.getResourceAsStream("/Day01.txt")!!
-            .bufferedReader()
+        resourceReader("/Day01.txt")
             .lines()
             .toList()
             .let(::getInputRotations)
