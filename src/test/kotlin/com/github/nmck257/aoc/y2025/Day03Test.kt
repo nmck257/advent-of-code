@@ -6,25 +6,31 @@ import kotlin.test.Test
 class Day03Test {
     @TestFactory
     fun testPart1() = listOf(
-        98 to "987654321111111",
-        89 to "811111111111119",
-        78 to "234234234234278",
-        92 to "818181911112111",
-        45 to "12345",
-        54 to "54321",
-        55 to "1234512345",
-        55 to "5432154321",
-        357 to """
+        98L to "987654321111111",
+        89L to "811111111111119",
+        78L to "234234234234278",
+        92L to "818181911112111",
+        45L to "12345",
+        54L to "54321",
+        55L to "1234512345",
+        55L to "5432154321",
+        357L to """
             987654321111111
             811111111111119
             234234234234278
             818181911112111
         """.trimIndent(),
-    ).map(aocTest(::maxJoltage))
+    ).map(aocTest { maxJoltage(it, 2) })
 
     @Test
     fun solvePart1() = resourceReader("/Day03.txt")
         .readText()
-        .let(::maxJoltage)
+        .let { maxJoltage(it, 2) }
+        .println()
+
+    @Test
+    fun solvePart2() = resourceReader("/Day03.txt")
+        .readText()
+        .let { maxJoltage(it, 12) }
         .println()
 }
