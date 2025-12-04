@@ -7,6 +7,25 @@ class Day04Test {
     @Test
     fun solvePart1() = countMovablePaper(resourceReader("/Day04.txt").readText()).println()
 
+    @Test
+    fun solvePart2() = naiveCountRemovablePaper2(resourceReader("/Day04.txt").readText()).println()
+
+    @TestFactory
+    fun testPart2() = listOf(
+        43 to """
+            ..@@.@@@@.
+            @@@.@.@.@@
+            @@@@@.@.@@
+            @.@@@@..@.
+            @@.@@@@.@@
+            .@@@@@@@.@
+            .@.@.@.@@@
+            @.@@@.@@@@
+            .@@@@@@@@.
+            @.@.@@@.@.
+        """.trimIndent()
+    ).map(aocTest(::naiveCountRemovablePaper2))
+
     @TestFactory
     fun testPart1() = listOf(
         13 to """

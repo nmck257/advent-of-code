@@ -1,5 +1,17 @@
 package com.github.nmck257.aoc.y2025
 
+fun naiveCountRemovablePaper2(gridString: String): Int {
+    val grid = grid(gridString)
+    var totalRemoved = 0
+    var justRemoved: Int
+    do {
+        grid.mutateWithNeighborPaperCounts()
+        justRemoved = grid.removeMovablePaper()
+        totalRemoved += justRemoved
+    } while (justRemoved != 0)
+    return totalRemoved
+}
+
 fun highlightMovablePaper(gridString: String): String = grid(gridString)
     .also { it.mutateWithNeighborPaperCounts() }
     .printMovablePaper()
@@ -7,6 +19,19 @@ fun highlightMovablePaper(gridString: String): String = grid(gridString)
 fun countMovablePaper(gridString: String): Int = grid(gridString)
     .also { it.mutateWithNeighborPaperCounts() }
     .countMovablePaper()
+
+private fun Grid.removeMovablePaper(): Int {
+    var removedCount = 0
+    for (x: Int in 0.rangeTo(lastRow())) {
+        for (y: Int in 0.rangeTo(lastColumn())) {
+            this[x][y] =
+                if (this[x][y].neighborPaperCount < 4) Spot(SpotType.EMPTY)
+                    .also { if (this[x][y].type == SpotType.PAPER) removedCount++}
+                else Spot(this[x][y].type)
+        }
+    }
+    return removedCount
+}
 
 private typealias Grid = MutableList<MutableList<Spot>>
 private fun Grid.lastColumn() = lastIndex
