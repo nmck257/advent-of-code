@@ -11,6 +11,12 @@ class Day05Test {
         .let(::countFreshIngredients)
         .println()
 
+    @Test
+    fun solvePart2() = resourceReader("/Day05.txt")
+        .readText()
+        .let(::countPossibleFreshIngredients)
+        .println()
+
     @TestFactory
     fun testPart1() = listOf(
         3 to """
@@ -27,4 +33,31 @@ class Day05Test {
             32
         """.trimIndent()
     ).map(aocTest(::countFreshIngredients))
+
+    @TestFactory
+    fun testPart2() = listOf(
+        14L to """
+            3-5
+            10-14
+            16-20
+            12-18
+        """.trimIndent(),
+        15L to """
+            3-5
+            10-14
+            16-20
+            5-6
+            12-18
+        """.trimIndent(),
+        15L to """
+            3-5
+            10-14
+            16-20
+            5-6
+            12-18
+            10-13
+            10-15
+            12-17
+        """.trimIndent(),
+    ).map(aocTest(::countPossibleFreshIngredients))
 }

@@ -9,6 +9,12 @@ fun identifyFreshIngredients(input: String): List<Long> {
     return ingredients.filter(freshTracker::isFresh)
 }
 
+fun countPossibleFreshIngredients(input: String): Long {
+    val (ranges, _) = parseIngredientInfo(input)
+    val freshTracker = sortAndSimplify(ranges)
+    return freshTracker.countPossibleFreshIngredients()
+}
+
 fun sortAndSimplify(ranges: List<LongRange>): FreshTracker {
     val rawSorted = ranges.sortedBy { it.first }
     val result = mutableListOf<Long>()
@@ -32,6 +38,15 @@ private fun FreshTracker.isFresh(id: Long): Boolean {
     var i = 0
     while (i <= lastIndex && id >= this[i]) i++
     return i % 2 == 1
+}
+private fun FreshTracker.countPossibleFreshIngredients(): Long {
+    var i = 0
+    var total = 0L
+    while (i + 1 <= lastIndex) {
+        total += this[i + 1] - this[i]
+        i += 2
+    }
+    return total
 }
 
 private fun parseIngredientInfo(input: String): Pair<MutableList<LongRange>, MutableList<Long>> {
