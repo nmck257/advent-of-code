@@ -16,4 +16,9 @@ inline fun <T, R> testFun(crossinline transform: (T) -> R, vararg cases: Pair<R,
         }
     }
 
+fun solveInput(inputResourcePath: String, transform: (String) -> Long) = resourceReader(inputResourcePath)
+    .readText()
+    .let(transform)
+    .println()
+
 fun <T> T.println() = println(this)

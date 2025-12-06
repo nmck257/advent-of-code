@@ -6,16 +6,10 @@ import kotlin.test.Test
 class Day06Test {
 
     @Test
-    fun solvePart1() = resourceReader("/Day06.txt")
-        .readText()
-        .let(::cephalopodSum)
-        .println()
+    fun solvePart1() = solveInput("/Day06.txt", ::cephalopodSum)
 
     @Test
-    fun solvePart2() = resourceReader("/Day06.txt")
-        .readText()
-        .let(::cephalopodSum2)
-        .println()
+    fun solvePart2() = solveInput("/Day06.txt", ::cephalopodSum2)
 
     @TestFactory
     fun testPart1() = testFun(::cephalopodSum,

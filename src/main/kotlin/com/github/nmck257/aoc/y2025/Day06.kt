@@ -26,7 +26,7 @@ fun cephalopodSum2(input: String): Long {
         val operands = mutableListOf<Long>()
         var cursorIndex = operatorColumnIndex
         while (cursorIndex + 1 <= lines[0].length
-            && (lines.last().lastIndex == cursorIndex // I added one space at the end of my puzzle input ensure all lines are equal length to make this work lol
+            && (lines.last().lastIndex == cursorIndex
                     || lines.last()[cursorIndex + 1] == ' '))
         {
             var operand = 0L
