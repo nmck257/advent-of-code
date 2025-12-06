@@ -1,5 +1,6 @@
 package com.github.nmck257.aoc.y2025
 
+import com.github.nmck257.aoc.resourceReader
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.DynamicTest.dynamicTest
 import org.junit.jupiter.api.TestFactory

@@ -1,4 +1,4 @@
-package com.github.nmck257.aoc.y2025
+package com.github.nmck257.aoc
 
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.DynamicTest

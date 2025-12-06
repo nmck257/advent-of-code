@@ -1,9 +1,12 @@
-package com.github.nmck257.aoc.y2025
+package com.github.nmck257.aoc
+
+import com.github.nmck257.aoc.get
 
 fun resourceReader(path: String) = object{}.javaClass.getResourceAsStream(path)!!
     .bufferedReader()
 
 typealias Grid<T> = List<MutableList<T>>
+
 fun Grid<*>.lastColumn() = lastIndex
 fun Grid<*>.lastRow() = this[0].lastIndex
 operator fun <T> Grid<T>.get(row: Int, col: Int) = this[col][row]

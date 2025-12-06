@@ -1,5 +1,7 @@
 package com.github.nmck257.aoc.y2025
 
+import com.github.nmck257.aoc.solveInput
+import com.github.nmck257.aoc.testFun
 import org.junit.jupiter.api.TestFactory
 import kotlin.test.Test
 
@@ -12,7 +14,8 @@ class Day06Test {
     fun solvePart2() = solveInput("/Day06.txt", ::cephalopodSum2)
 
     @TestFactory
-    fun testPart1() = testFun(::cephalopodSum,
+    fun testPart1() = testFun(
+        ::cephalopodSum,
         4277556L to """
             123 328  51 64 
              45 64  387 23 
@@ -22,7 +25,8 @@ class Day06Test {
     )
 
     @TestFactory
-    fun testPart2() = testFun(::cephalopodSum2,
+    fun testPart2() = testFun(
+        ::cephalopodSum2,
         3263827L to """
             123 328  51 64 
              45 64  387 23 
