@@ -1,12 +1,6 @@
 package com.github.nmck257.aoc.y2025
 
-import com.github.nmck257.aoc.Grid
-import com.github.nmck257.aoc.get
-import com.github.nmck257.aoc.grid
-import com.github.nmck257.aoc.lastColumn
-import com.github.nmck257.aoc.lastRow
-import com.github.nmck257.aoc.neighborValues
-import com.github.nmck257.aoc.toString
+import com.github.nmck257.aoc.*
 
 fun naiveCountRemovablePaper2(gridString: String): Int {
     val grid = grid(gridString, ::Spot)

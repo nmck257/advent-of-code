@@ -1,7 +1,5 @@
 package com.github.nmck257.aoc
 
-import com.github.nmck257.aoc.get
-
 fun resourceReader(path: String) = object{}.javaClass.getResourceAsStream(path)!!
     .bufferedReader()
 
