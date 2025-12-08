@@ -13,11 +13,27 @@ fun circuitSizeProduct(inputString: String, joinCount: Int) =
         .map { it.toLong() }
         .reduce(Long::times)
 
+fun circuitFinalXProduct(inputString: String): Long {
+    try {
+        inputString.lines()
+            .map(::Point)
+            .let { formCircuits(it, Int.MAX_VALUE) }
+        return 0L
+    } catch (e: ControlFlowExceptionLol) {
+        return e.result
+    }
+}
+
+private class ControlFlowExceptionLol(val result: Long): Exception()
+
 private fun formCircuits(points: List<Point>, joinCount: Int): Collection<Set<Point>> {
     val circuits = Circuits()
     val closestPairs = closestPairs(points, joinCount)
     closestPairs
-        .forEach { circuits.join(it.first, it.second) }
+        .forEach {
+            circuits.join(it.first, it.second)
+            if (circuits.circuitMap[it.first]!!.size == points.size) throw ControlFlowExceptionLol(it.first.x * it.second.x)
+        }
     val result = circuits.circuitMap.values.distinct()
     return result
 }
