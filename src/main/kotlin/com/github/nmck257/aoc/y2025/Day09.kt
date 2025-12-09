@@ -1,5 +1,6 @@
 package com.github.nmck257.aoc.y2025
 
+import java.time.LocalDateTime
 import kotlin.also
 import kotlin.math.abs
 
@@ -11,8 +12,11 @@ fun largestRectangleArea(inputString: String): Long {
 
 fun largestRectangleArea2(inputString: String): Long {
     val points = parsePoints(inputString)
+    println("${LocalDateTime.now()} - parsed points")
     val areas = calculateAreas(points)
+    println("${LocalDateTime.now()} - calculated areas")
     val blob = Blob(points)
+    println("${LocalDateTime.now()} - formed blob")
     return areas.entries
         .sortedByDescending { it.value }
         .first { blob.isRectangleAllMovable(it.key) }
@@ -42,6 +46,7 @@ private val Pt.y: Long
 private fun Pt.rectArea(o: Pt) = abs((this.first - o.first + 1) * (this.second - o.second + 1))
 
 private class Blob(blobPoints: List<Pt>) {
+    private var checkedRectangles = 0
     private val edgePoints = mutableMapOf<Pt, Direction>()
     private val blobCorners = mutableMapOf<Pt, CornerDirection>()
     private val handedness: Direction
@@ -63,6 +68,7 @@ private class Blob(blobPoints: List<Pt>) {
     }
 
     fun isRectangleAllMovable(rectangle: Pair<Pt, Pt>): Boolean {
+        if (checkedRectangles++ % 10000 == 0) println("${LocalDateTime.now()} - checked 10000 rectangles")
         val corners = listOf(
             rectangle.first,
             rectangle.first.x to rectangle.second.y,
@@ -72,30 +78,43 @@ private class Blob(blobPoints: List<Pt>) {
             // ensure the rectangle walk is same handedness as blob walk
             if (handedness == Direction.LEFT) it.reversed() else it
         }
-        fun touchesAnEdge(pair: Pt): Boolean = blobCorners.keys.contains(pair) || edgePoints.contains(pair)
-        for (i: Int in corners.indices) {
-            val destinationCorner = corners.getWraparound(i + 1)
-            val (points, dir) = getLine(corners[i], destinationCorner)
-            var lineTouchesAnEdge = touchesAnEdge(destinationCorner)
-            points.forEach {
-                if (edgePoints.contains(it)) {
-                    if (edgePoints[it] == dir) lineTouchesAnEdge = true
-                    else return false
-                } else if (blobCorners.contains(it)) {
-                    val blobCornerDirection = blobCorners[it]!!
-                    if (blobCornerDirection.turn == handedness) return false
+        for (cornerIndex: Int in corners.indices) {
+            val destinationCorner = corners.getWraparound(cornerIndex + 1)
+            val (points, rectLineDir) = getLine(corners[cornerIndex], destinationCorner)
+            var lineTouchesBlobEdgeOrCorner = false
+            if (edgePoints.contains(destinationCorner)) {
+                val blobEdgeDir = edgePoints[destinationCorner]
+                if (blobEdgeDir == rectLineDir.turn(handedness)
+                    || blobEdgeDir == rectLineDir) {
+                    lineTouchesBlobEdgeOrCorner = true
+                } else {
+                    return false
+                }
+            } else if (blobCorners.contains(destinationCorner)) {
+                lineTouchesBlobEdgeOrCorner = true
+            }
+            points.forEach { pointOnRect ->
+                if (edgePoints.contains(pointOnRect)) {
+                    if (edgePoints[pointOnRect] == rectLineDir) {
+                        lineTouchesBlobEdgeOrCorner = true
+                    } else {
+                        return false
+                    }
+                } else
+                if (blobCorners.contains(pointOnRect)) {
+                    val blobCornerDirection = blobCorners[pointOnRect]!!
+                    if (blobCornerDirection.turn == handedness) {
+                        return false
+                    } else {
+                        lineTouchesBlobEdgeOrCorner = true
+                    }
                 }
             }
-            if (edgePoints.contains(destinationCorner)) {
-                if (edgePoints[destinationCorner] == dir.turn(handedness)) lineTouchesAnEdge = true
-                else return false
-            } else if (blobCorners.contains(destinationCorner)) {
-//                val blobCornerDirection = blobCorners[destinationCorner]!!
-//                if (blobCornerDirection.turn == handedness) return false
-                lineTouchesAnEdge = true
+            if (!lineTouchesBlobEdgeOrCorner) {
+                return false
             }
-            if (!lineTouchesAnEdge) return false
         }
+        println("hallelujah $rectangle")
         return true
     }
 
