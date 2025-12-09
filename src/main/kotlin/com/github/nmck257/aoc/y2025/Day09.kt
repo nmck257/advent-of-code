@@ -1,5 +1,6 @@
 package com.github.nmck257.aoc.y2025
 
+import kotlin.also
 import kotlin.math.abs
 
 fun largestRectangleArea(inputString: String): Long {
@@ -40,8 +41,9 @@ private val Pt.y: Long
 
 private fun Pt.rectArea(o: Pt) = abs((this.first - o.first + 1) * (this.second - o.second + 1))
 
-private class Blob(private val blobPoints: List<Pt>) {
+private class Blob(blobPoints: List<Pt>) {
     private val edgePoints = mutableMapOf<Pt, Direction>()
+    private val blobCorners = mutableMapOf<Pt, CornerDirection>()
     private val handedness: Direction
     init {
         val turnCount = mutableMapOf(Direction.LEFT to 0, Direction.RIGHT to 0)
@@ -52,7 +54,9 @@ private class Blob(private val blobPoints: List<Pt>) {
             val (newEdgePoints, dir) = getLine(pt1, pt2)
             newEdgePoints.forEach { edgePoints[it] = dir }
             val turnDirection = getTurnDirection(lastDir, dir)
-            turnDirection?.let { turnCount[it] = turnCount[it]!! + 1 }
+            turnDirection
+                ?.also { turnCount[it] = turnCount[it]!! + 1 }
+                ?.also { blobCorners[blobPoints[i]] = CornerDirection(lastDir, dir) }
             lastDir = dir
         }
         handedness = turnCount.entries.maxBy { it.value }.key
@@ -64,24 +68,35 @@ private class Blob(private val blobPoints: List<Pt>) {
             rectangle.first.x to rectangle.second.y,
             rectangle.second,
             rectangle.second.x to rectangle.first.y,
-        )
-        fun touchesAnEdge(pair: Pt): Boolean = blobPoints.contains(pair) || edgePoints.contains(pair)
+        ).let {
+            // ensure the rectangle walk is same handedness as blob walk
+            if (handedness == Direction.LEFT) it.reversed() else it
+        }
+        fun touchesAnEdge(pair: Pt): Boolean = blobCorners.keys.contains(pair) || edgePoints.contains(pair)
         for (i: Int in corners.indices) {
-            val (points, dir) = getLine(corners[i], corners.getWraparound(i + 1))
-            var lineTouchesAnEdge = touchesAnEdge(corners.getWraparound(i + 1))
+            val destinationCorner = corners.getWraparound(i + 1)
+            val (points, dir) = getLine(corners[i], destinationCorner)
+            var lineTouchesAnEdge = touchesAnEdge(destinationCorner)
             points.forEach {
-                if (touchesAnEdge(it)) lineTouchesAnEdge = true
-                if (isComingFromOutside(it, dir)) return false
+                if (edgePoints.contains(it)) {
+                    if (edgePoints[it] == dir) lineTouchesAnEdge = true
+                    else return false
+                } else if (blobCorners.contains(it)) {
+                    val blobCornerDirection = blobCorners[it]!!
+                    if (blobCornerDirection.turn == handedness) return false
+                }
+            }
+            if (edgePoints.contains(destinationCorner)) {
+                if (edgePoints[destinationCorner] == dir.turn(handedness)) lineTouchesAnEdge = true
+                else return false
+            } else if (blobCorners.contains(destinationCorner)) {
+//                val blobCornerDirection = blobCorners[destinationCorner]!!
+//                if (blobCornerDirection.turn == handedness) return false
+                lineTouchesAnEdge = true
             }
             if (!lineTouchesAnEdge) return false
         }
         return true
-    }
-
-    private fun isComingFromOutside(it: Pt, dir: Direction): Boolean {
-        val blobEdgeDir = edgePoints[it] ?: return false
-        val turnDirection = getTurnDirection(dir, blobEdgeDir) ?: return false
-        return turnDirection != handedness
     }
 
     private fun getTurnDirection(dir1: Direction, dir2: Direction) = when (dir1) {
@@ -111,7 +126,27 @@ private class Blob(private val blobPoints: List<Pt>) {
         else if (pt1.first < pt2.first) pt1.first.rangeExclusive(pt2.first).map { it to pt1.second } to Direction.RIGHT
         else if (pt1.second > pt2.second) pt1.second.rangeExclusive(pt2.second).map { pt1.first to it } to Direction.DOWN
         else pt1.second.rangeExclusive(pt2.second).map { pt1.first to it } to Direction.UP
-    private enum class Direction { LEFT, RIGHT, UP, DOWN }
+    private enum class Direction { LEFT, RIGHT, UP, DOWN;
+        fun turn(rotation: Direction) =
+            if (rotation == RIGHT) when(this) {
+                LEFT -> UP
+                RIGHT -> DOWN
+                UP -> RIGHT
+                DOWN -> LEFT
+            }
+            else when(this) {
+                LEFT -> DOWN
+                RIGHT -> UP
+                UP -> LEFT
+                DOWN -> RIGHT
+            }
+    }
+    private inner class CornerDirection(
+        val inn: Direction,
+        val out: Direction,
+    ) {
+        val turn = getTurnDirection(inn, out)
+    }
     private fun Long.rangeExclusive(o: Long): LongRange = if (this > o) o.rangeExclusive(this) 
         else (this + 1).rangeUntil(o)
     private fun <T> List<T>.getWraparound(i: Int) = this[Math.floorMod(i, size)]
