@@ -22,4 +22,18 @@ class Day09Test {
             7,3
         """.trimIndent(),
     )
+
+    @TestFactory
+    fun testPart2() = testFun(::largestRectangleArea2,
+        24L to """
+            7,1
+            11,1
+            11,7
+            9,7
+            9,5
+            2,5
+            2,3
+            7,3
+        """.trimIndent(),
+    )
 }
