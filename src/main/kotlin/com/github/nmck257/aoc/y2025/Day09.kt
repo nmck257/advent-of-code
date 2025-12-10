@@ -95,21 +95,18 @@ private class Blob(private val blobPoints: List<Pt>) {
     }
     
     private fun insideOf(pts: Pair<Pt, Pt>, turnDirection: Direction): (Pt) -> Boolean {
-        return if (pts.first.x < pts.second.x) {
+        return if (turnDirection == Direction.LEFT) insideOf(pts.second to pts.first, Direction.RIGHT)
+        else if (pts.first.x < pts.second.x) {
             if (pts.first.y < pts.second.y) {
-                if (turnDirection == Direction.RIGHT) {{ it.x > pts.first.x && it.y < pts.second.y }}
-                else {{ it.x < pts.second.x && it.y > pts.first.y}}
+                { it.x > pts.first.x && it.y < pts.second.y }
             } else {
-                if (turnDirection == Direction.RIGHT) {{ it.x < pts.second.x && it.y < pts.first.y }}
-                else {{ it.x > pts.first.x && it.y > pts.second.y}}
+                { it.x < pts.second.x && it.y < pts.first.y }
             }
         } else {
             if (pts.first.y < pts.second.y) {
-                if (turnDirection == Direction.RIGHT) {{ it.x > pts.second.x && it.y > pts.first.y }}
-                else {{ it.x < pts.first.x && it.y < pts.second.y}}
+                { it.x > pts.second.x && it.y > pts.first.y }
             } else {
-                if (turnDirection == Direction.RIGHT) {{ it.x < pts.first.x && it.y > pts.second.y }}
-                else {{ it.x > pts.second.x && it.y < pts.first.y}}
+                { it.x < pts.first.x && it.y > pts.second.y }
             }
         }
     }
