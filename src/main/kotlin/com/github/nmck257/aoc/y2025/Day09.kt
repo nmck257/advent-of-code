@@ -19,7 +19,8 @@ fun largestRectangleArea2(inputString: String): Long {
     println("${LocalDateTime.now()} - formed blob")
     return areas.entries
         .sortedByDescending { it.value }
-        .first { blob.isRectangleAllMovable(it.key) }
+        .first { blob.blobWalkRespectsRectangle(it.key) }
+//        .first { blob.isRectangleAllMovable(it.key) }
         .value
 }
 
@@ -45,7 +46,7 @@ private val Pt.y: Long
 
 private fun Pt.rectArea(o: Pt) = (abs(this.first - o.first) + 1) * (abs(this.second - o.second) + 1)
 
-private class Blob(blobPoints: List<Pt>) {
+private class Blob(private val blobPoints: List<Pt>) {
     private var checkedRectangles = 0
     private val edgePoints = mutableMapOf<Pt, Direction>()
     private val blobCorners = mutableMapOf<Pt, CornerDirection>()
@@ -65,6 +66,52 @@ private class Blob(blobPoints: List<Pt>) {
             lastDir = dir
         }
         handedness = turnCount.entries.maxBy { it.value }.key
+    }
+
+    fun noPointsInRectangle(rectangle: Pair<Pt, Pt>): Boolean {
+        val insideX = rectangle.first.x.rangeExclusive(rectangle.second.x)
+        val insideY = rectangle.first.y.rangeExclusive(rectangle.second.y)
+        val none = blobCorners.keys.none { insideX.contains(it.x) && insideY.contains(it.y) }
+        if (none) println("winner $rectangle")
+        return none
+    }
+
+    fun blobWalkRespectsRectangle(rectangle: Pair<Pt, Pt>): Boolean {
+        if (checkedRectangles++ % 10000 == 0) println("${LocalDateTime.now()} - checked 10000 rectangles")
+        val isInsideOfFirstToSecond = insideOf(rectangle, handedness)
+        val isInsideOfSecondToFirst = insideOf(rectangle.second to rectangle.first, handedness)
+        var isInsideRectangle = isInsideOfSecondToFirst
+        for (blobPoint in blobPoints) {
+            if (blobPoint == rectangle.first) {
+                isInsideRectangle = isInsideOfFirstToSecond
+            } else if (blobPoint == rectangle.second) {
+                isInsideRectangle = isInsideOfSecondToFirst
+            } else if (isInsideRectangle(blobPoint)) {
+                return false
+            }
+        }
+        println("winner $rectangle")
+        return true
+    }
+    
+    private fun insideOf(pts: Pair<Pt, Pt>, turnDirection: Direction): (Pt) -> Boolean {
+        return if (pts.first.x < pts.second.x) {
+            if (pts.first.y < pts.second.y) {
+                if (turnDirection == Direction.RIGHT) {{ it.x > pts.first.x && it.y < pts.second.y }}
+                else {{ it.x < pts.second.x && it.y > pts.first.y}}
+            } else {
+                if (turnDirection == Direction.RIGHT) {{ it.x < pts.second.x && it.y < pts.first.y }}
+                else {{ it.x > pts.first.x && it.y > pts.second.y}}
+            }
+        } else {
+            if (pts.first.y < pts.second.y) {
+                if (turnDirection == Direction.RIGHT) {{ it.x > pts.second.x && it.y > pts.first.y }}
+                else {{ it.x < pts.first.x && it.y < pts.second.y}}
+            } else {
+                if (turnDirection == Direction.RIGHT) {{ it.x < pts.first.x && it.y > pts.second.y }}
+                else {{ it.x > pts.second.x && it.y < pts.first.y}}
+            }
+        }
     }
 
     fun isRectangleAllMovable(rectangle: Pair<Pt, Pt>): Boolean {
@@ -121,7 +168,6 @@ private class Blob(blobPoints: List<Pt>) {
         println("hallelujah $rectangle")
         return true
     }
-
     private fun getTurnDirection(dir1: Direction, dir2: Direction) = when (dir1) {
         Direction.LEFT -> when (dir2) {
             Direction.UP -> Direction.RIGHT
@@ -149,6 +195,7 @@ private class Blob(blobPoints: List<Pt>) {
         else if (pt1.first < pt2.first) pt1.first.rangeExclusive(pt2.first).map { it to pt1.second } to Direction.RIGHT
         else if (pt1.second > pt2.second) pt1.second.rangeExclusive(pt2.second).map { pt1.first to it } to Direction.DOWN
         else pt1.second.rangeExclusive(pt2.second).map { pt1.first to it } to Direction.UP
+
     private enum class Direction { LEFT, RIGHT, UP, DOWN;
         fun turn(rotation: Direction) =
             if (rotation == RIGHT) when(this) {
@@ -164,6 +211,7 @@ private class Blob(blobPoints: List<Pt>) {
                 DOWN -> RIGHT
             }
     }
+
     private inner class CornerDirection(
         val inn: Direction,
         val out: Direction,
