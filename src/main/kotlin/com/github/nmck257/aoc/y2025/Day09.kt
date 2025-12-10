@@ -43,7 +43,7 @@ private val Pt.x: Long
 private val Pt.y: Long
     get() = second
 
-private fun Pt.rectArea(o: Pt) = abs((this.first - o.first + 1) * (this.second - o.second + 1))
+private fun Pt.rectArea(o: Pt) = (abs(this.first - o.first) + 1) * (abs(this.second - o.second) + 1)
 
 private class Blob(blobPoints: List<Pt>) {
     private var checkedRectangles = 0
@@ -75,8 +75,12 @@ private class Blob(blobPoints: List<Pt>) {
             rectangle.second,
             rectangle.second.x to rectangle.first.y,
         ).let {
+            val rectHandedness = getTurnDirection(
+                getLine(it[0], it[1]).second,
+                getLine(it[1], it[2]).second
+            )
             // ensure the rectangle walk is same handedness as blob walk
-            if (handedness == Direction.LEFT) it.reversed() else it
+            if (rectHandedness != handedness) it.reversed() else it
         }
         for (cornerIndex: Int in corners.indices) {
             val destinationCorner = corners.getWraparound(cornerIndex + 1)
