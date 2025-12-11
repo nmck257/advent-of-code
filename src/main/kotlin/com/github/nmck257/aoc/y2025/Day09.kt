@@ -19,7 +19,8 @@ fun largestRectangleArea2(inputString: String): Long {
     println("${LocalDateTime.now()} - formed blob")
     return areas.entries
         .sortedByDescending { it.value }
-        .first { blob.blobWalkRespectsRectangle(it.key) }
+        .first { blob.noPointsInRectangle(it.key) }
+//        .first { blob.blobWalkRespectsRectangle(it.key) }
 //        .first { blob.isRectangleAllMovable(it.key) }
         .value
 }
@@ -111,11 +112,13 @@ private class Blob(private val blobPoints: List<Pt>) {
     }
 
     fun noPointsInRectangle(rectangle: Pair<Pt, Pt>): Boolean {
+        if (checkedRectangles++ % 10000 == 0) println("${LocalDateTime.now()} - checked 10000 rectangles")
         val insideX = rectangle.first.x.rangeExclusive(rectangle.second.x)
         val insideY = rectangle.first.y.rangeExclusive(rectangle.second.y)
-        val none = blobCorners.keys.none { insideX.contains(it.x) && insideY.contains(it.y) }
-        if (none) println("winner $rectangle")
-        return none
+        val noCornersInRect = blobCorners.keys.none { insideX.contains(it.x) && insideY.contains(it.y) }
+        val noEdgesInRect = edgePoints.keys.none { insideX.contains(it.x) && insideY.contains(it.y) }
+        if (noCornersInRect && noEdgesInRect) println("winner $rectangle")
+        return noCornersInRect && noEdgesInRect
     }
 
     fun blobWalkRespectsRectangle(rectangle: Pair<Pt, Pt>): Boolean {
