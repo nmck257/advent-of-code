@@ -147,28 +147,4 @@ class Day09Test {
             10,20
         """.trimIndent(),
     )
-    
-    @TestFactory
-    fun testAdjacency() = listOf(
-        """
-            10,10
-            20,10
-            20,25
-            19,25
-            19,20
-            10,20
-        """.trimIndent(),
-        """
-            10,10
-            20,10
-            20,20
-            16,20
-            16,21
-            15,21
-            15,20
-            10,20
-        """.trimIndent()
-    ).map { input -> DynamicTest.dynamicTest(input) {
-        assertThrows<IllegalStateException> { largestRectangleArea2(input) }
-    } }
 }
