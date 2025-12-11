@@ -2,7 +2,9 @@ package com.github.nmck257.aoc.y2025
 
 import com.github.nmck257.aoc.solveInput
 import com.github.nmck257.aoc.testFun
+import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
+import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 
 class Day09Test {
@@ -72,8 +74,7 @@ class Day09Test {
         176L to """
             10,5
             25,5
-            24,15
-            24,20
+            25,20
             23,20
             23,15
             20,15
@@ -105,33 +106,57 @@ class Day09Test {
             10,10
             20,10
             20,28
-            19,28
-            19,20
+            18,28
+            18,20
             10,20
         """.trimIndent(),
         121L to """
             10,10
-            19,10
-            19,9
-            20,9
+            18,10
+            18,8
+            20,8
             20,20
             10,20
         """.trimIndent(),
         121L to """
             10,10
-            21,10
-            21,11
-            20,11
+            22,10
+            22,12
+            20,12
             20,20
             10,20
         """.trimIndent(),
         121L to """
             20,10
-            9,10
-            9,11
-            10,11
+            8,10
+            8,12
+            10,12
             10,20
             20,20
         """.trimIndent(),
     )
+    
+    @TestFactory
+    fun testAdjacency() = listOf(
+        """
+            10,10
+            20,10
+            20,25
+            19,25
+            19,20
+            10,20
+        """.trimIndent(),
+        """
+            10,10
+            20,10
+            20,20
+            16,20
+            16,21
+            15,21
+            15,20
+            10,20
+        """.trimIndent()
+    ).map { input -> DynamicTest.dynamicTest(input) {
+        assertThrows<IllegalStateException> { largestRectangleArea2(input) }
+    } }
 }

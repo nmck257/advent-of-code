@@ -66,6 +66,48 @@ private class Blob(private val blobPoints: List<Pt>) {
             lastDir = dir
         }
         handedness = turnCount.entries.maxBy { it.value }.key
+        
+        // check adjacencies
+        edgePoints.forEach { (it, dir) ->
+            // check for adjacencies
+            val adjacentPoints = when (dir) {
+                Direction.LEFT -> (it.x to it.y + 1) to (it.x to it.y - 1)
+                Direction.RIGHT -> (it.x to it.y + 1) to (it.x to it.y - 1)
+                Direction.UP -> (it.x + 1 to it.y) to (it.x - 1 to it.y)
+                Direction.DOWN -> (it.x + 1 to it.y) to (it.x - 1 to it.y)
+            }
+            if ((edgePoints[adjacentPoints.first]
+                    ?: edgePoints[adjacentPoints.second]
+                    ?: blobCorners[adjacentPoints.first]
+                    ?: blobCorners[adjacentPoints.second]
+                    ) != null)
+                throw IllegalStateException("we got adjacencies")
+        }
+        blobCorners.forEach { (it, cornerDir) ->
+            val pointsToCheck = mutableListOf<Pt>()
+            fun addNextPoint(dir: Direction) {
+                when(dir) {
+                    Direction.LEFT -> it.x - 1 to it.y
+                    Direction.RIGHT -> it.x + 1 to it.y
+                    Direction.UP -> it.x to it.y + 1
+                    Direction.DOWN -> it.x to it.y - 1
+                }.let(pointsToCheck::add)
+            }
+            fun flip(dir: Direction) = when(dir) {
+                Direction.LEFT -> Direction.RIGHT
+                Direction.RIGHT -> Direction.LEFT
+                Direction.UP -> Direction.DOWN
+                Direction.DOWN -> Direction.UP
+            }
+            addNextPoint(cornerDir.inn)
+            addNextPoint(flip(cornerDir.out))
+            if ((edgePoints[pointsToCheck[0]]
+                    ?: edgePoints[pointsToCheck[1]]
+                    ?: blobCorners[pointsToCheck[0]]
+                    ?: blobCorners[pointsToCheck[1]]
+                        ) != null)
+                throw IllegalStateException("we got adjacencies")
+        }
     }
 
     fun noPointsInRectangle(rectangle: Pair<Pt, Pt>): Boolean {
