@@ -8,7 +8,7 @@ import kotlin.test.Test
 class Day01Test {
     private val input = "/y2026/Day01.txt"
     private val part1Fun: (String) -> Long = { multiplyMostCommon(it, 3) }
-    private val part2Fun: (String) -> Long = {0}
+    private val part2Fun: (String) -> Long = { multiplyLeastCommon(it, 3) }
 
     @Test
     fun solvePart1() = solveInput(input, part1Fun)
