@@ -8,10 +8,10 @@ import kotlin.test.Test
 class Day08Test {
     
     @Test
-    fun solvePart1() = solveInput("/Day08.txt") { circuitSizeProduct(it, 1000) }
+    fun solvePart1() = solveInput("/y2025/Day08.txt") { circuitSizeProduct(it, 1000) }
 
     @Test
-    fun solvePart2() = solveInput("/Day08.txt") { circuitFinalXProduct(it) }
+    fun solvePart2() = solveInput("/y2025/Day08.txt") { circuitFinalXProduct(it) }
     
     @TestFactory
     fun testPart1() = testFun({ circuitSizeProduct(it, 10)},

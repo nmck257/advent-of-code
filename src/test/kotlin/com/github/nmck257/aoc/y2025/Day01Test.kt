@@ -9,7 +9,7 @@ import kotlin.test.Test
 class Day01Test {
     @Test
     fun solutionPart1() =
-        resourceReader("/Day01.txt")
+        resourceReader("/y2025/Day01.txt")
             .lines()
             .toList()
             .let(::getInputRotations)
@@ -18,7 +18,7 @@ class Day01Test {
 
     @Test
     fun solutionPart2() =
-        resourceReader("/Day01.txt")
+        resourceReader("/y2025/Day01.txt")
             .lines()
             .toList()
             .let(::getInputRotations)

@@ -26,13 +26,13 @@ class Day03Test {
     ).map(aocTest { maxJoltage(it, 2) })
 
     @Test
-    fun solvePart1() = resourceReader("/Day03.txt")
+    fun solvePart1() = resourceReader("/y2025/Day03.txt")
         .readText()
         .let { maxJoltage(it, 2) }
         .println()
 
     @Test
-    fun solvePart2() = resourceReader("/Day03.txt")
+    fun solvePart2() = resourceReader("/y2025/Day03.txt")
         .readText()
         .let { maxJoltage(it, 12) }
         .println()

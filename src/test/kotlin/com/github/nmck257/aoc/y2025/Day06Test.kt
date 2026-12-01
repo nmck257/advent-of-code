@@ -8,10 +8,10 @@ import kotlin.test.Test
 class Day06Test {
 
     @Test
-    fun solvePart1() = solveInput("/Day06.txt", ::cephalopodSum)
+    fun solvePart1() = solveInput("/y2025/Day06.txt", ::cephalopodSum)
 
     @Test
-    fun solvePart2() = solveInput("/Day06.txt", ::cephalopodSum2)
+    fun solvePart2() = solveInput("/y2025/Day06.txt", ::cephalopodSum2)
 
     @TestFactory
     fun testPart1() = testFun(

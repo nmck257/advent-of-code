@@ -8,7 +8,7 @@ import kotlin.test.Test
 class Day10Test {
     
     @Test
-    fun solvePart1() = solveInput("/Day10.txt", ::fewestPresses)
+    fun solvePart1() = solveInput("/y2025/Day10.txt", ::fewestPresses)
     
     @TestFactory
     fun testPart1() = testFun(::fewestPresses,

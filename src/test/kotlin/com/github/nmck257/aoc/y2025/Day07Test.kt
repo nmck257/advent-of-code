@@ -8,10 +8,10 @@ import kotlin.test.Test
 class Day07Test {
     
     @Test
-    fun solvePart1() = solveInput("/Day07.txt") { countBeamSplits(it).toLong() }
+    fun solvePart1() = solveInput("/y2025/Day07.txt") { countBeamSplits(it).toLong() }
 
     @Test
-    fun solvePart2() = solveInput("/Day07.txt") { countTachyonTimelines(it) }
+    fun solvePart2() = solveInput("/y2025/Day07.txt") { countTachyonTimelines(it) }
     
     @TestFactory
     fun testPart1() = testFun(::countBeamSplits,

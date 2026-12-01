@@ -23,14 +23,14 @@ class Day02Test {
     ).map(aocTest { it.let(::parseIdRanges).let(::sumInvalidIdsPart2) })
 
     @Test
-    fun solutionPart1() = resourceReader("/Day02.txt")
+    fun solutionPart1() = resourceReader("/y2025/Day02.txt")
         .readText()
         .let(::parseIdRanges)
         .let(::sumInvalidIds)
         .println()
 
     @Test
-    fun solutionPart2() = resourceReader("/Day02.txt")
+    fun solutionPart2() = resourceReader("/y2025/Day02.txt")
         .readText()
         .let(::parseIdRanges)
         .let(::sumInvalidIdsPart2)

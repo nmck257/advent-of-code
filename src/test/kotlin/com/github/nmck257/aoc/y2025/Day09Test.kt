@@ -2,17 +2,15 @@ package com.github.nmck257.aoc.y2025
 
 import com.github.nmck257.aoc.solveInput
 import com.github.nmck257.aoc.testFun
-import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
-import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 
 class Day09Test {
     @Test
-    fun solvePart1() = solveInput("/Day09.txt", ::largestRectangleArea)
+    fun solvePart1() = solveInput("/y2025/Day09.txt", ::largestRectangleArea)
     
     @Test
-    fun solvePart2() = solveInput("/Day09.txt", ::largestRectangleArea2)
+    fun solvePart2() = solveInput("/y2025/Day09.txt", ::largestRectangleArea2)
     
     @TestFactory
     fun testPart1() = testFun(::largestRectangleArea,

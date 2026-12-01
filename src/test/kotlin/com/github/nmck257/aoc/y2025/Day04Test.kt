@@ -8,10 +8,10 @@ import kotlin.test.Test
 
 class Day04Test {
     @Test
-    fun solvePart1() = countMovablePaper(resourceReader("/Day04.txt").readText()).println()
+    fun solvePart1() = countMovablePaper(resourceReader("/y2025/Day04.txt").readText()).println()
 
     @Test
-    fun solvePart2() = naiveCountRemovablePaper2(resourceReader("/Day04.txt").readText()).println()
+    fun solvePart2() = naiveCountRemovablePaper2(resourceReader("/y2025/Day04.txt").readText()).println()
 
     @TestFactory
     fun testPart2() = listOf(

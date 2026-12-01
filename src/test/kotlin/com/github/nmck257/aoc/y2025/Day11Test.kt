@@ -8,10 +8,10 @@ import kotlin.test.Test
 
 class Day11Test {
     @Test
-    fun solvePart1() = solveInput("/Day11.txt", ::countPathsToOut)
+    fun solvePart1() = solveInput("/y2025/Day11.txt", ::countPathsToOut)
 
     @Test
-    fun solvePart2() = solveInput("/Day11.txt", ::countSusPaths)
+    fun solvePart2() = solveInput("/y2025/Day11.txt", ::countSusPaths)
 
     @TestFactory
     fun testPart1() = testFun(::countPathsToOut,

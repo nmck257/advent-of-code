@@ -9,13 +9,13 @@ import kotlin.test.Test
 class Day05Test {
 
     @Test
-    fun solvePart1() = resourceReader("/Day05.txt")
+    fun solvePart1() = resourceReader("/y2025/Day05.txt")
         .readText()
         .let(::countFreshIngredients)
         .println()
 
     @Test
-    fun solvePart2() = resourceReader("/Day05.txt")
+    fun solvePart2() = resourceReader("/y2025/Day05.txt")
         .readText()
         .let(::countPossibleFreshIngredients)
         .println()
