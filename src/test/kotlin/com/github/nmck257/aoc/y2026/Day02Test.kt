@@ -8,7 +8,7 @@ import kotlin.test.Test
 class Day02Test {
     private val input = "/y2026/Day02.txt"
     private val part1Fun: (String) -> Long = ::rainbowDistance
-    private val part2Fun: (String) -> Long = {0}
+    private val part2Fun: (String) -> Long = ::rainbowRearrange
 
     @Test
     fun solvePart1() = solveInput(input, part1Fun)
