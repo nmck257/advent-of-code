@@ -44,8 +44,8 @@ fun twistedTreeSquares(input: String): Long {
                     val ogDistX = x2 - x1
                     ogDistY >= 0
                             && ogDistX > 0
-                            && treeCoordList.contains(y2 + ogDistX to x2 - ogDistY)
-                            && treeCoordList.contains(y1 + ogDistX to x1 - ogDistY)
+                            && treesByRow[y2 + ogDistX]?.contains(x2 - ogDistY) ?: false
+                            && treesByRow[y1 + ogDistX]?.contains(x1 - ogDistY) ?: false
                 }.toLong()
             }
         }
