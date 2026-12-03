@@ -33,12 +33,12 @@ fun twistedTreeSquares(input: String): Long {
                 .mapIndexedNotNull { col, spot -> if (spot == '#') col else null }
             if (row.second.isNotEmpty()) row else null
         }.toMap(LinkedHashMap())
+    val treeCoordList = treesByRow
+        .flatMap { (key, value) -> value.map { key to it } }
     var squares = 0L
     for ((y1, firstRow) in treesByRow.entries) {
         for (x1 in firstRow) {
             squares += run {
-                val treeCoordList = treesByRow
-                    .flatMap { (key, value) -> value.map { key to it } }
                 treeCoordList.count { (y2, x2) ->
                     val ogDistY = y2 - y1
                     val ogDistX = x2 - x1
