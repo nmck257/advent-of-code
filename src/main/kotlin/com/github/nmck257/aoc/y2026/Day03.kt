@@ -34,30 +34,22 @@ fun twistedTreeSquares(input: String): Long {
             if (row.second.isNotEmpty()) row else null
         }.toMap(LinkedHashMap())
     var squares = 0L
-    for ((firstRowCoord, firstRow) in treesByRow.entries) {
-        for (firstColCoord in firstRow) {
-            squares += twistedTreeSquares(treesByRow, firstRowCoord, firstColCoord).count().toLong()
+    for ((y1, firstRow) in treesByRow.entries) {
+        for (x1 in firstRow) {
+            squares += run {
+                val treeCoordList = treesByRow
+                    .flatMap { (key, value) -> value.map { key to it } }
+                treeCoordList.count { (y2, x2) ->
+                    val ogDistY = y2 - y1
+                    val ogDistX = x2 - x1
+                    ogDistY >= 0
+                            && ogDistX > 0
+                            && treeCoordList.contains(y2 + ogDistX to x2 - ogDistY)
+                            && treeCoordList.contains(y1 + ogDistX to x1 - ogDistY)
+                }.toLong()
+            }
         }
     }
     return squares
 }
 
-private fun twistedTreeSquares(
-    treesByRow: LinkedHashMap<Int, List<Int>>,
-    y1: Int,
-    x1: Int
-): List<Pair<Int, Int>> {
-    val treeCoordList = treesByRow
-        .flatMap { (key, value) -> value.map { key to it } }
-    treeCoordList.maxBy { it.second }.second
-    treeCoordList.maxBy { it.first }.first
-    return treeCoordList
-        .filter { (y2, x2) ->
-            val ogDistY = y2 - y1
-            val ogDistX = x2 - x1
-            ogDistY >= 0
-                    && ogDistX > 0
-                    && treeCoordList.contains(y2 + ogDistX to x2 - ogDistY)
-                    && treeCoordList.contains(y1 + ogDistX to x1 - ogDistY)
-        }
-}
