@@ -3,6 +3,9 @@ package com.github.nmck257.aoc
 fun resourceReader(path: String) = object{}.javaClass.getResourceAsStream(path)!!
     .bufferedReader()
 
+/**
+ * Upper left is 0,0
+ */
 typealias Grid<T> = List<MutableList<T>>
 
 fun Grid<*>.lastColumn() = lastIndex
