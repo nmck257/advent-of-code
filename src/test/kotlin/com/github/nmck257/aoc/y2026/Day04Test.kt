@@ -8,7 +8,7 @@ import kotlin.test.Test
 class Day04Test {
     private val input = "/y2026/Day04.txt"
     private val part1Fun: (String) -> Long = ::totalMinBarcodeInstructions
-    private val part2Fun: (String) -> Long = {0}
+    private val part2Fun: (String) -> Long = ::totalMinBarcodeInstructions2
 
     @Test
     fun solvePart1() = solveInput(input, part1Fun)
@@ -30,7 +30,21 @@ class Day04Test {
     @TestFactory
     fun testPart2() = testFun(
         part2Fun,
-//        0L to """
-//        """.trimIndent(),
+        16L to """
+            rro??
+            ?g
+            ?g???
+            ??r?????
+            ??g?
+            ??
+            yy?v?o
+            ???v
+            b?g??
+            ?y??v?or
+            ????r?o
+            ??
+            ?????
+            ?r??v?r
+        """.trimIndent()
     )
 }

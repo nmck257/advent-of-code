@@ -1,5 +1,8 @@
 package com.github.nmck257.aoc.y2026
 
+fun totalMinBarcodeInstructions2(input: String): Long =
+    totalMinBarcodeInstructions(input.lines().joinToString(""))
+
 fun totalMinBarcodeInstructions(input: String): Long =
     input.lines().map(::minBarcodeInstructions).sumOf { it }
 
