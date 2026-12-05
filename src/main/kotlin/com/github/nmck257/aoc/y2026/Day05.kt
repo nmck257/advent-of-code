@@ -42,23 +42,18 @@ fun fancyMicrowaveTotal2(input: String): Long {
             else if (btn.first() == '/') {{ it / lastDigit!!}}
             else {{ it * 10 + lastDigit!! }}
         }
-    val seen = mutableMapOf(0L to 0)
-    press2(0L, buttons, 0, seen)
-    return seen.keys.sumOf { it }
+    val seen = mutableSetOf(0L)
+    press2(0L, buttons, seen)
+    return seen.sumOf { it }
 }
 
-private fun press2(screen: Long, buttons: List<(Long) -> Long>, depth: Int, seen: MutableMap<Long, Int>) {
+private fun press2(screen: Long, buttons: List<(Long) -> Long>, seen: MutableSet<Long>) {
     val newSeen = mutableListOf<Long>()
     for (button in buttons) {
         val newScreen = button(screen)
         if (newScreen >= 10000) continue
-        val oldDepth = seen[newScreen] ?: Int.MAX_VALUE
-        if (depth < oldDepth) {
-            // this alg still recalculates all the screens reachable from a point when its depth changes.
-            // next perf bump is probably storing screens in a DAG
-            newSeen.add(newScreen)
-        } else continue
+        if (!seen.contains(newScreen)) newSeen.add(newScreen)
     }
-    newSeen.forEach { seen[it] = depth }
-    newSeen.forEach { press2(it, buttons, depth + 1, seen) }
+    newSeen.forEach { seen.add(it) }
+    newSeen.forEach { press2(it, buttons, seen) }
 }
