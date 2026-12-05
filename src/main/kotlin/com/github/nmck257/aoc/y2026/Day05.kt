@@ -34,12 +34,13 @@ fun fancyMicrowaveTotal2(input: String): Long {
     val buttons: List<(Long) -> Long> = input
         .substring(1, input.lastIndex).split("] [")
         .map { btn ->
-            if (btn == "bksp") {{ if (it < 10L) 0L else it.toString().dropLast(1).toLong()}}
+            val lastDigit = btn.last().toString().toLongOrNull()
+            if (btn == "bksp") {{ it / 10}}
             else if (btn == "oct") {{ it.toString(8).toLong() }}
             else if (btn.length == 4) {{ it.toString().replace(btn.first(), btn.last()).toLong() }}
-            else if (btn.first() == '*') {{ it * btn.last().toString().toLong()}}
-            else if (btn.first() == '/') {{ it / btn.last().toString().toLong()}}
-            else {{ it * 10 + btn.last().toString().toLong() }}
+            else if (btn.first() == '*') {{ it * lastDigit!!}}
+            else if (btn.first() == '/') {{ it / lastDigit!!}}
+            else {{ it * 10 + lastDigit!! }}
         }
     val seen = mutableMapOf(0L to 0)
     press2(0L, buttons, 0, seen)
