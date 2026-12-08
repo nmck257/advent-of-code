@@ -64,5 +64,42 @@ class Day07Test {
             D is +10,+10 from E
             E is +10,+10 from B
         """.trimIndent(),
+        10110010110L to """
+            X is +10,+10 from A
+            A is between DEADEND and B
+            B is +10,+10 from BA
+            BA is +10,+10 from BB
+            BB is +10,+10 from BC
+            BC is +10,+10 from BD
+            BD is +10,+10 from BE
+            BE is +10,+10 from BF
+            BF is +10,+10 from BG
+            BG is at 10000,10000
+            X is +10,+10 from C
+            C is +10,+10 from D
+            D is +10,+10 from E
+            E is +10,+10 from B
+        """.trimIndent(),
+        10035010035L to """
+            X is +10,+10 from A
+            A is between DEADA and B
+            A is between DEADB and Z
+            B is at 10000,10000
+            Z is at 10010,10010
+            X is +10,+10 from C
+            C is +10,+10 from D
+            D is +10,+10 from E
+            E is between B and Z
+        """.trimIndent(),
+        10035010035L to """
+            X is +10,+10 from A
+            A is between DEADA and B
+            B is at 10000,10000
+            Z is at 10010,10010
+            X is +10,+10 from C
+            C is +10,+10 from D
+            D is +10,+10 from E
+            E is between B and Z
+        """.trimIndent(),
     )
 }
