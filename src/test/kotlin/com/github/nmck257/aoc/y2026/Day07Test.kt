@@ -7,8 +7,8 @@ import kotlin.test.Test
 
 class Day07Test {
     private val input = "/y2026/Day07.txt"
-    private val part1Fun: (String) -> Long = ::whereShovel
-    private val part2Fun: (String) -> Long = {0}
+    private val part1Fun: (String) -> Long = { whereIs(it, "SHOVEL") }
+    private val part2Fun: (String) -> Long = { whereIs(it, "X") }
 
     @Test
     fun solvePart1() = solveInput(input, part1Fun)

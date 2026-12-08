@@ -1,10 +1,10 @@
 package com.github.nmck257.aoc.y2026
 
-fun whereShovel(input: String): Long {
+fun whereIs(input: String, node: String): Long {
     val facts = input.lines().map(Fact::parse)
     val factsByNode = mutableMapOf<String, MutableSet<Fact>>()
     facts.forEach { it.nodes().forEach { n -> factsByNode.add(n, it) } }
-    return whereIs("SHOVEL", factsByNode)
+    return whereIs(node, factsByNode)
         .let { it.first * 1000000 + it.second }
 }
 
@@ -16,6 +16,7 @@ private fun whereIs(
     factsByNode: Map<String, Set<Fact>>,
 ): Pair<Long, Long> {
     val breadcrumbs = mutableMapOf<String, MutableSet<Fact>>()
+        .apply { this[destination] = mutableSetOf() }
     val locations = mutableMapOf<String, Pair<Long, Long>>()
     
     var checkNow = mutableListOf(destination)
@@ -31,16 +32,18 @@ private fun whereIs(
                 continue
             }
             otherFacts.forEach { fact ->
-                fact.nodes().filter { it != destination && !breadcrumbs.contains(it) }.forEach { nearNode ->
+                fact.nodes().filter { !breadcrumbs.contains(it) }.forEach { nearNode ->
                     breadcrumbs.add(nearNode, fact)
                     nextToCheck.add(nearNode)
                 }
             }
         }
+        if (depth > 5000 || nextToCheck.isEmpty()) {
+            error("infinite loop")
+        }
         checkNow = nextToCheck
         nextToCheck = mutableListOf()
         depth++
-        if (depth > 5000) error("infinite loop")
     }
 }
 
