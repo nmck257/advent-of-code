@@ -28,13 +28,41 @@ class Day07Test {
             SHOVEL is between F and C
             F is at 9960,13817
             D is between E and B
-        """.trimIndent()
+        """.trimIndent(),
+        10185013797L to """
+            SHOVEL is between F and C
+            F is at 9960,13817
+            C is -91,+60 from D
+            D is between E and B
+            E is at 10379,13888
+            B is +17,-161 from A
+            A is at 10606,13707
+            G is +0,-0 from H
+        """.trimIndent(),
+        10005010005L to """
+            F is between SHOVEL and C
+            F is at 10015,10015
+            C is at 10025,10025
+        """.trimIndent(),
     )
 
     @TestFactory
     fun testPart2() = testFun(
         part2Fun,
-//        0L to """
-//        """.trimIndent(),
+        10015010015L to """
+            X is +10,+10 from A
+            A is between END and B
+            END is +10,+10 from B
+            B is at 10000,10000
+        """.trimIndent(),
+        10040010040L to """
+            X is +10,+10 from A
+            A is between DEADEND and B
+            B is at 10000,10000
+            X is +10,+10 from C
+            C is +10,+10 from D
+            D is +10,+10 from E
+            E is +10,+10 from B
+        """.trimIndent(),
     )
 }

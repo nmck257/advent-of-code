@@ -32,9 +32,18 @@ private fun whereIs(
                 continue
             }
             otherFacts.forEach { fact ->
-                fact.nodes().filter { !breadcrumbs.contains(it) }.forEach { nearNode ->
-                    breadcrumbs.add(nearNode, fact)
-                    nextToCheck.add(nearNode)
+                val otherNodes = fact.nodes().filter { it != node }
+                otherNodes.forEach { otherNode ->
+                    if (!breadcrumbs.contains(otherNode)) {
+                        nextToCheck.add(otherNode)
+                    }
+                    breadcrumbs.add(otherNode, fact)
+                }
+                if (otherNodes.all(locations::contains)) {
+                    otherNodes.forEach { otherNode ->
+                        walkBack(otherNode, breadcrumbs, locations)
+                        locations[destination].let { if (it != null) return it }
+                    }
                 }
             }
         }
@@ -55,12 +64,14 @@ private fun walkBack(
     breadcrumbs[node]?.forEach { fact -> 
         when (fact) {
             is IsNear -> {
-                val vector = fact.vectorFrom(node)
-                val nodeLocation = locations[node]!!
                 val other = fact.nodes().single { it != node }
-                locations[other] =
-                    nodeLocation.first - vector.first to nodeLocation.second - vector.second
-                walkBack(other, breadcrumbs, locations)
+                if (locations[other] == null) {
+                    val vector = fact.vectorFrom(node)
+                    val nodeLocation = locations[node]!!
+                    locations[other] =
+                        nodeLocation.first - vector.first to nodeLocation.second - vector.second
+                    walkBack(other, breadcrumbs, locations)
+                }
             }
             is IsBetween -> {
                 val (knownLocations, unknownLocations) = fact.nodes().partition(locations::contains)
