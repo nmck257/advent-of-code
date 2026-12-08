@@ -8,7 +8,7 @@ import kotlin.test.Test
 class Day08Test {
     private val input = "/y2026/Day08.txt"
     private val part1Fun: (String) -> String = ::mountainPass
-    private val part2Fun: (String) -> String = {""}
+    private val part2Fun: (String) -> String = { mountainPass(it, 100000000000000) }
 
     @Test
     fun solvePart1() = solveInputTo(input, part1Fun)
@@ -59,7 +59,10 @@ class Day08Test {
     @TestFactory
     fun testPart2() = testFun(
         part2Fun,
-//        0L to """
-//        """.trimIndent(),
+        "edebcaac" to """
+            Seed: abcde
+            Password start: 60
+            Password length: 8
+        """.trimIndent(),
     )
 }
