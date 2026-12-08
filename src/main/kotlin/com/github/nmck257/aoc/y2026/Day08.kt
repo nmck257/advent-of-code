@@ -29,10 +29,11 @@ private fun charAt(position: Long, seed: String): Char {
         assert(foundInStep < position) { "looped too high" }
     }
     val positionsInGrowthAfterStep = summation(foundInStep)
-    val stepOutputPositions = (positionsInGrowthAfterStep - foundInStep + seed.length + 1)
-        .rangeUntil(positionsInGrowthAfterStep + seed.length + 1)
-    val stepInputPositions = foundInStep.rangeUntil(foundInStep * 2)
+    val firstPosInStepOutput = positionsInGrowthAfterStep - foundInStep + seed.length + 1
+    val lastPosInStepOutput = positionsInGrowthAfterStep + seed.length
+    val firstPosInStepInput = foundInStep
     
-    assert(stepOutputPositions.contains(position)) { "$position not in step $foundInStep's positions: $stepOutputPositions" }
-    return charAt(stepInputPositions.reversed().toList()[stepOutputPositions.indexOf(position)], seed)
+    assert(position in firstPosInStepOutput..lastPosInStepOutput)
+    { "$position not in step $foundInStep's positions: $firstPosInStepOutput to $lastPosInStepOutput" }
+    return charAt(firstPosInStepInput + (lastPosInStepOutput - position), seed)
 }
