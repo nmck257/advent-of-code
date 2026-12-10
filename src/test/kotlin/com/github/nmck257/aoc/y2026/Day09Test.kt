@@ -6,7 +6,7 @@ import org.junit.jupiter.api.TestFactory
 import kotlin.test.Test
 
 class Day09Test {
-    private val input = "/y2026/Day01.txt"
+    private val input = "/y2026/Day09.txt"
     private val part1Fun: (String) -> Long = ::rebuildAndTimeBoard
     private val part2Fun: (String) -> Long = {0}
 
@@ -15,14 +15,7 @@ class Day09Test {
 
     @Test
     fun solvePart2() = solveInput(input, part2Fun)
-
-    @TestFactory
-    fun testPart1() = testFun(
-        part1Fun,
-//    0L to """
-//        """.trimIndent(),
-    )
-
+    
     @TestFactory
     fun testTimeBoard() = testFun(
         ::timeBoard,
@@ -48,6 +41,33 @@ class Day09Test {
     @TestFactory
     fun testRebuildBoard() = testFun(
         ::rebuildBoard,
+        """
+            F-7
+            |#|
+            L-J
+        """.trimIndent() to """
+            F.7
+            .#|
+            L-J
+        """.trimIndent(),
+        """
+            F-7
+            |#|
+            L-J
+        """.trimIndent() to """
+            F.7
+            .#.
+            L.J
+        """.trimIndent(),
+        """
+            F-7
+            |#|
+            L-J
+        """.trimIndent() to """
+            .-.
+            |#|
+            .-.
+        """.trimIndent(),
         """
             F-7#F7
             L.....

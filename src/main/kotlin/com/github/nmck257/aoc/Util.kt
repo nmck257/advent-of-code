@@ -7,7 +7,7 @@ fun resourceReader(path: String) = object{}.javaClass.getResourceAsStream(path)!
  * Upper left is 0,0
  */
 typealias Grid<T> = List<MutableList<T>>
-data class GridItem<T>(val row: Int, val col: Int, val value: T)
+data class GridItem<T>(val row: Int, val col: Int, val value: T, val grid: Grid<T>)
 
 fun Grid<*>.lastColumn() = lastIndex
 fun Grid<*>.lastRow() = this[0].lastIndex
@@ -19,7 +19,15 @@ fun Grid<*>.isValidCoordinates(row: Int, col: Int) =
 fun <T> Grid<T>.gridIterable(): Iterable<GridItem<T>> =
     this.withIndex().flatMap { (colIndex, col) ->
         col.withIndex().map { (rowIndex, item) ->
-            GridItem(rowIndex, colIndex, item) } }
+            GridItem(rowIndex, colIndex, item, this) } }
+fun <T> GridItem<T>.aboveOrNull() =
+    this.grid.getOrNull(row - 1, col)?.let { copy(row = row - 1, value = it)}
+fun <T> GridItem<T>.belowOrNull() =
+    this.grid.getOrNull(row + 1, col)?.let { copy(row = row + 1, value = it)}
+fun <T> GridItem<T>.leftOrNull() =
+    this.grid.getOrNull(row, col - 1)?.let { copy(col = col - 1, value = it)}
+fun <T> GridItem<T>.rightOrNull() =
+    this.grid.getOrNull(row, col + 1)?.let { copy(col = col + 1, value = it)}
 
 fun <T> grid(gridString: String, charTransform: (Char) -> T): Grid<T> {
     val grid = mutableListOf<MutableList<T>>()
