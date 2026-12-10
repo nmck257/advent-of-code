@@ -50,6 +50,7 @@ class Day09Test {
             .#|
             L-J
         """.trimIndent(),
+        
         """
             F-7
             |#|
@@ -59,6 +60,7 @@ class Day09Test {
             .#.
             L.J
         """.trimIndent(),
+        
         """
             F-7
             |#|
@@ -68,6 +70,7 @@ class Day09Test {
             |#|
             .-.
         """.trimIndent(),
+        
         """
             F-7#F7
             L.....
@@ -83,6 +86,7 @@ class Day09Test {
             ......
             ...#..
         """.trimIndent(),
+        
         """
             F-7#F7
             L.....
@@ -98,6 +102,7 @@ class Day09Test {
             ......
             ...#..
         """.trimIndent(),
+        
         """
             F-7#F7
             L.....
@@ -113,6 +118,7 @@ class Day09Test {
             ......
             ...#..
         """.trimIndent(),
+        
         """
             F7F-.....7
             |||F..|L..
@@ -135,7 +141,19 @@ class Day09Test {
             |.........
             ..||..-.-.
             ..........
-        """.trimIndent()
+        """.trimIndent(),
+            
+        """
+            ##F7
+            F7||
+            |LJ|
+            L--J
+        """.trimIndent() to """
+            ##..
+            .7..
+            ..J.
+            L...
+        """.trimIndent(),
     )
 
     @TestFactory

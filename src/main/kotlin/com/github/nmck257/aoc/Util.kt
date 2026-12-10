@@ -7,7 +7,11 @@ fun resourceReader(path: String) = object{}.javaClass.getResourceAsStream(path)!
  * Upper left is 0,0
  */
 typealias Grid<T> = List<MutableList<T>>
-data class GridItem<T>(val row: Int, val col: Int, val value: T, val grid: Grid<T>)
+data class GridItem<T>(val row: Int, val col: Int, val grid: Grid<T>) {
+    var value
+        get() = grid[row, col]
+        set(newValue) = grid.set(row, col, newValue)
+}
 
 fun Grid<*>.lastColumn() = lastIndex
 fun Grid<*>.lastRow() = this[0].lastIndex
@@ -18,16 +22,22 @@ fun Grid<*>.isValidCoordinates(row: Int, col: Int) =
     col >= 0 && col <= lastColumn() && row >= 0 && row <= lastRow()
 fun <T> Grid<T>.gridIterable(): Iterable<GridItem<T>> =
     this.withIndex().flatMap { (colIndex, col) ->
-        col.withIndex().map { (rowIndex, item) ->
-            GridItem(rowIndex, colIndex, item, this) } }
-fun <T> GridItem<T>.aboveOrNull() =
-    this.grid.getOrNull(row - 1, col)?.let { copy(row = row - 1, value = it)}
-fun <T> GridItem<T>.belowOrNull() =
-    this.grid.getOrNull(row + 1, col)?.let { copy(row = row + 1, value = it)}
-fun <T> GridItem<T>.leftOrNull() =
-    this.grid.getOrNull(row, col - 1)?.let { copy(col = col - 1, value = it)}
-fun <T> GridItem<T>.rightOrNull() =
-    this.grid.getOrNull(row, col + 1)?.let { copy(col = col + 1, value = it)}
+        col.withIndex().map { (rowIndex, _) ->
+            GridItem(rowIndex, colIndex,  this) } }
+fun <T> GridItem<T>.travel(direction: AbsoluteDirection, distance: Int = 1) = when (direction) {
+    AbsoluteDirection.NORTH -> northOrNull(distance)
+    AbsoluteDirection.SOUTH -> southOrNull(distance)
+    AbsoluteDirection.EAST -> eastOrNull(distance)
+    AbsoluteDirection.WEST -> westOrNull(distance)
+}
+fun <T> GridItem<T>.northOrNull(distance: Int) =
+    this.grid.getOrNull(row - distance, col)?.let { copy(row = row - distance)}
+fun <T> GridItem<T>.southOrNull(distance: Int) =
+    this.grid.getOrNull(row + distance, col)?.let { copy(row = row + distance)}
+fun <T> GridItem<T>.westOrNull(distance: Int) =
+    this.grid.getOrNull(row, col - distance)?.let { copy(col = col - distance)}
+fun <T> GridItem<T>.eastOrNull(distance: Int) =
+    this.grid.getOrNull(row, col + distance)?.let { copy(col = col + distance)}
 
 fun <T> grid(gridString: String, charTransform: (Char) -> T): Grid<T> {
     val grid = mutableListOf<MutableList<T>>()
@@ -60,4 +70,39 @@ fun <T> Grid<T>.toString(toChar: (T) -> Char): String {
         stringBuilder.append("\n")
     }
     return stringBuilder.toString().trimEnd()
+}
+
+enum class AbsoluteDirection {
+    NORTH, SOUTH, EAST, WEST;
+    
+    fun turn(relativeDirection: RelativeDirection) = when (this) {
+        NORTH -> when (relativeDirection) {
+            RelativeDirection.FORWARD -> NORTH
+            RelativeDirection.BACK -> SOUTH
+            RelativeDirection.LEFT -> WEST
+            RelativeDirection.RIGHT -> EAST
+        }
+        SOUTH -> when (relativeDirection) {
+            RelativeDirection.FORWARD -> SOUTH
+            RelativeDirection.BACK -> NORTH
+            RelativeDirection.LEFT -> EAST
+            RelativeDirection.RIGHT -> WEST
+        }
+        EAST -> when (relativeDirection) {
+            RelativeDirection.FORWARD -> EAST
+            RelativeDirection.BACK -> WEST
+            RelativeDirection.LEFT -> NORTH
+            RelativeDirection.RIGHT -> SOUTH
+        }
+        WEST -> when (relativeDirection) {
+            RelativeDirection.FORWARD -> WEST
+            RelativeDirection.BACK -> EAST
+            RelativeDirection.LEFT -> SOUTH
+            RelativeDirection.RIGHT -> NORTH
+        }
+    }
+}
+
+enum class RelativeDirection {
+    FORWARD, BACK, LEFT, RIGHT
 }
