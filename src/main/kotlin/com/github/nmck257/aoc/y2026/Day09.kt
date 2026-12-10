@@ -10,27 +10,27 @@ fun rebuildAndTimeBoard(input: String): Long = input
 
 fun rebuildBoard(input: String): String = rebuildBoard(parseBoard(input)).print()
 
-private fun Grid<Spot>.print() = toString(Spot::char)
+private fun Grid<BoardSpot>.print() = toString(BoardSpot::char)
 
 // mutates and returns
-private fun rebuildBoard(grid: Grid<Spot>): Grid<Spot> {
-    fun replaceIfDamaged(row: Int, col: Int, spot: Spot) { if (grid[row, col] == Spot.DAMAGED) grid[row, col] = spot }
-    replaceIfDamaged(0, 0, Spot.CORNER_BELOW_RIGHT)
-    replaceIfDamaged(0, grid.lastColumn(), Spot.CORNER_BELOW_LEFT)
-    replaceIfDamaged(grid.lastRow(), 0, Spot.CORNER_ABOVE_RIGHT)
-    replaceIfDamaged(grid.lastRow(), grid.lastColumn(), Spot.CORNER_ABOVE_LEFT)
+private fun rebuildBoard(grid: Grid<BoardSpot>): Grid<BoardSpot> {
+    fun replaceIfDamaged(row: Int, col: Int, spot: BoardSpot) { if (grid[row, col] == BoardSpot.DAMAGED) grid[row, col] = spot }
+    replaceIfDamaged(0, 0, BoardSpot.CORNER_BELOW_RIGHT)
+    replaceIfDamaged(0, grid.lastColumn(), BoardSpot.CORNER_BELOW_LEFT)
+    replaceIfDamaged(grid.lastRow(), 0, BoardSpot.CORNER_ABOVE_RIGHT)
+    replaceIfDamaged(grid.lastRow(), grid.lastColumn(), BoardSpot.CORNER_ABOVE_LEFT)
     
-    var checkSpots = grid.gridIterable().filter { it.value != Spot.DAMAGED }.toList()
+    var checkSpots = grid.gridIterable().filter { it.value != BoardSpot.DAMAGED }.toList()
     while (checkSpots.isNotEmpty()) {
         println("Checking ${checkSpots.size} spots")
-        val updated = mutableSetOf<GridItem<Spot>>()
+        val updated = mutableSetOf<GridItem<BoardSpot>>()
         checkSpots.forEach { gridItem -> 
             AbsoluteDirection.entries.forEach { direction ->
                 val connects = gridItem.value.connects(direction)
                 val candidate = gridItem.travel(direction)
-                if (connects != null && candidate?.value == Spot.DAMAGED) {
+                if (connects != null && candidate?.value == BoardSpot.DAMAGED) {
                     fun connectsBack(relativeDirection: RelativeDirection) =
-                        (candidate.travel(direction.turn(relativeDirection))?.value ?: Spot.OBSTRUCTION)
+                        (candidate.travel(direction.turn(relativeDirection))?.value ?: BoardSpot.OBSTRUCTION)
                             .connects(direction.turn(relativeDirection).turn(BACK))
                     val connectsByDirection = mapOf(
                         FORWARD to connectsBack(FORWARD),
@@ -52,8 +52,8 @@ private fun rebuildBoard(grid: Grid<Spot>): Grid<Spot> {
                             ?: connectsByDirection.entries.single { it.value != !connects })
                             .key.let { direction.turn(it) }
                         val newType =
-                            if (connects) Spot.withConnections(direction.turn(BACK), otherDirection)
-                            else Spot.withConnections(*AbsoluteDirection.entries
+                            if (connects) BoardSpot.withConnections(direction.turn(BACK), otherDirection)
+                            else BoardSpot.withConnections(*AbsoluteDirection.entries
                                 .filter { it != direction.turn(BACK) && it != otherDirection}.toTypedArray())
                         candidate.value = newType
                         updated.add(candidate)
@@ -68,13 +68,13 @@ private fun rebuildBoard(grid: Grid<Spot>): Grid<Spot> {
 
 fun timeBoard(input: String): Long = timeBoard(parseBoard(input))
 
-private fun timeBoard(board: Grid<Spot>): Long = board.gridIterable().sumOf {
+private fun timeBoard(board: Grid<BoardSpot>): Long = board.gridIterable().sumOf {
     it.value.printTime * (1 + it.row + it.col * 1000)
 }
 
-private fun parseBoard(input: String): Grid<Spot> = grid(input) { c -> Spot.entries.single { it.char == c }}
+private fun parseBoard(input: String): Grid<BoardSpot> = grid(input) { c -> BoardSpot.entries.single { it.char == c }}
 
-private enum class Spot(val char: Char, val printTime: Long) {
+private enum class BoardSpot(val char: Char, val printTime: Long) {
     OBSTRUCTION('#', 0L),
     DAMAGED('.', 0L),
     VERTICAL('|', 2L),
@@ -85,7 +85,7 @@ private enum class Spot(val char: Char, val printTime: Long) {
     CORNER_ABOVE_LEFT('J', 13L);
     
     companion object {
-        fun withConnections(vararg directions: AbsoluteDirection): Spot {
+        fun withConnections(vararg directions: AbsoluteDirection): BoardSpot {
             assert(directions.size == 2) { "this isn't 2: ${directions.map { it.name }}" }
             return if (directions.contains(AbsoluteDirection.NORTH)) {
                 if (directions.contains(AbsoluteDirection.WEST)) CORNER_ABOVE_LEFT
