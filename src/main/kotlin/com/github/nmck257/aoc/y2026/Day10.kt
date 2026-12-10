@@ -7,6 +7,11 @@ fun minRobotInstructionsProduct(input: String): Long =
         .map(::minTotalInstructions)
         .reduce(Long::times)
 
+fun minRobotBroadcastInstructionsProduct(input: String): Long =
+    parseFields(input)
+        .map(::broadcastInstructions)
+        .reduce(Long::times)
+
 private fun parseFields(input: String): List<Grid<TimeShardSpot>> {
     val fields = mutableListOf<Grid<TimeShardSpot>>()
     var fieldLines = mutableListOf<String>()
@@ -42,6 +47,8 @@ private fun minTotalInstructions(field: Grid<TimeShardSpot>): Long =
         }
         instructions
     }
+
+private fun broadcastInstructions(field: Grid<TimeShardSpot>): Long = 0L
 
 private enum class TimeShardSpot(val char: Char) {
     PATH('.'), CRYSTAL('#'), ROBOT('@'), SHELTER('S')

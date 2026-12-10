@@ -8,7 +8,7 @@ import kotlin.test.Test
 class Day10Test {
     private val input = "/y2026/Day10.txt"
     private val part1Fun: (String) -> Long = ::minRobotInstructionsProduct
-    private val part2Fun: (String) -> Long = {0}
+    private val part2Fun: (String) -> Long = ::minRobotBroadcastInstructionsProduct
 
     @Test
     fun solvePart1() = solveInput(input, part1Fun)
@@ -53,7 +53,34 @@ class Day10Test {
     @TestFactory
     fun testPart2() = testFun(
         part2Fun,
-//        0L to """
-//        """.trimIndent(),
+        21L to """
+            ###################
+            #@#...#@....#@....#
+            #.#.#.#.###.#.#####
+            #...#.#.#.#.#.#...#
+            #.#####.#.#.#.#.#.#
+            #....S#...#S#...#S#
+            ###################
+        """.trimIndent(),
+        16L to """
+            #########################
+            #@..#.#@....#@..#.#@....#
+            #.###.#.#####.#.#.#####.#
+            #.....#.#...#.#.#.#.#...#
+            #####.#.#.###.###.#.#.###
+            #....S#....S#....S#....S#
+            #########################
+        """.trimIndent(),
+        34L to """
+            #########################
+            #@..#...#@....#.#@......#
+            #.#.#.#.#.#####.#.#.#####
+            #.#...#.#.#.....#.#.....#
+            #.#######.#.###.#.#####.#
+            #...#...#.#...#.#.#...#.#
+            #.#.#.###.###.#.#.###.#.#
+            #.#....S#.....#S#...#..S#
+            #########################
+        """.trimIndent(),
     )
 }
