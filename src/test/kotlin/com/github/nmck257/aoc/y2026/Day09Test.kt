@@ -159,7 +159,44 @@ class Day09Test {
     @TestFactory
     fun testPart2() = testFun(
         part2Fun,
-//        0L to """
-//        """.trimIndent(),
+        """
+            F-7#F7
+            L7|FJ|
+            FJLJFJ
+            L7F7L7
+            FJ|L7|
+            L-J#LJ
+        """.trimIndent() to """
+            F-7#F7
+            L.....
+            F..JF.
+            L..7..
+            F.....
+            L-J#LJ
+        """.trimIndent(),
+        
+        """
+            F7F-7F7F-7
+            |||FJ||L7|
+            ||||FJL-J|
+            |LJLJF---J
+            L--7#L---7
+            F--JF-7F7|
+            |F7#L7||||
+            |||F7|LJLJ
+            |||||L---7
+            LJLJL----J
+        """.trimIndent() to """
+            F7F-.....7
+            |||F..|L..
+            ..||FJL-..
+            ...LJF-..J
+            L..7#L..-7
+            F..JF-.F7|
+            |F7#L..|||
+            |||F...JLJ
+            ||||..---7
+            LJLJL----J
+        """.trimIndent(),
     )
 }
