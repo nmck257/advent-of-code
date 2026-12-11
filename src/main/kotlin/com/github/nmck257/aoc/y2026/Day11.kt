@@ -9,6 +9,18 @@ fun logistics(input: String, item: Long = 2026L): Long {
     return result
 }
 
+fun reverseLogistics(input: String, item: Long = 2026L): Long {
+    val instructions = input.lines().map { parseInstruction(it) }
+    var result = setOf(item)
+    for (instruction in instructions.reversed()) {
+        result = result.flatMapTo(mutableSetOf()) { instruction.unapply(it) }
+        if (result.isEmpty()) {
+            error("no possibilities left at instruction: $instruction")
+        }
+    }
+    return result.size.toLong()
+}
+
 fun parseInstruction(line: String): Instruction {
     val isAdd: Boolean
     val number: Long
@@ -44,5 +56,25 @@ data class Instruction(
         }
         return if (isAdd) input + number
         else number - input
+    }
+    
+    fun unapply(output: Long): List<Long> {
+        val input =
+            if (isAdd) output - number
+            else number - output
+        return if (isGreaterThan == null) listOf(input)
+        else {
+            if (isGreaterThan) {
+                listOfNotNull(
+                    input.takeIf { it > comparisonNumber!! },
+                    output.takeIf { it <= comparisonNumber!! }
+                )
+            } else {
+                listOfNotNull(
+                    input.takeIf { it < comparisonNumber!! },
+                    output.takeIf { it >= comparisonNumber!! }
+                )
+            }
+        }
     }
 }
