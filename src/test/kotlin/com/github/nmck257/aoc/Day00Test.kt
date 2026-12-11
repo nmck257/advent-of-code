@@ -4,7 +4,7 @@ import org.junit.jupiter.api.TestFactory
 import kotlin.test.Test
 
 class Day00Test {
-    private val input = "/y2026/Day01.txt"
+    private val input = "/y2026/Day00.txt"
     private val part1Fun: (String) -> Long = {0}
     private val part2Fun: (String) -> Long = {0}
 
